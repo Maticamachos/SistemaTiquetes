@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Web.Mvc;
 using MVC.ViewModels;
+using STP.DataAccess;
 
 namespace MVC.Controllers
 {
@@ -23,7 +24,7 @@ namespace MVC.Controllers
             return View(usuarios);
         }
 
-        // Formulario de registro.
+       
         [HttpGet]
         public ActionResult Create()
         {
@@ -34,8 +35,8 @@ namespace MVC.Controllers
             return View(formulario);
         }
 
-        // Recoge y guarda los datos del formulario.
-        [HttpPost]
+
+        // [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(CrearUsuarioViewModel formulario)
         {
