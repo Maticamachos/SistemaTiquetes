@@ -1,0 +1,65 @@
+@model IEnumerable<STP.DataAccess.STP_TICKET>
+
+@{
+    ViewBag.Title = "Administrar tiquetes";
+    var tiquetes = Model != null ? Model.ToList() : new List<STP.DataAccess.STP_TICKET>();
+}
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">Administracion de Tiquetes</h1>
+            <p class="text-muted mb-0">Total de registros: @tiquetes.Count</p>
+        </div>
+        <div>
+            @Html.ActionLink("Ver eventos", "Index", "Ticket", null, new { @class = "btn btn-outline-dark btn-sm" })
+            @Html.ActionLink("Crear Nuevo Tiquete", "Crear", "Ticket", null, new { @class = "btn btn-primary btn-sm" })
+        </div>
+    </div>
+
+    @if (!tiquetes.Any())
+    {
+        <div class="alert alert-warning" role="alert">
+            No hay registros disponibles en este momento.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Evento</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Fecha del evento</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in tiquetes)
+                    {
+                        var nombreEstado = t.STP_ESTADO != null ? t.STP_ESTADO.NOMBRE_ESTADO : "-";
+                        var tipoClase = t.TICKET_TYPE == "VIP" ? "text-bg-warning" : (t.TICKET_TYPE == "Normal" ? "text-bg-primary" : "text-bg-secondary");
+                        var estadoClase = nombreEstado == "Activo" ? "text-bg-success" : (nombreEstado == "Agotado" ? "text-bg-danger" : "text-bg-secondary");
+                        <tr>
+                            <td>@t.TICKET_ID</td>
+                            <td>@t.EVENT_NAME</td>
+                            <td><span class="badge @tipoClase">@t.TICKET_TYPE</span></td>
+                            <td>@t.PRICE.ToString("N0")</td>
+                            <td>@t.EVENT_DATE.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge @estadoClase">@nombreEstado</span></td>
+                            <td class="text-end">
+                                @Html.ActionLink("Detalle", "Comprar", "Ticket", new { id = t.TICKET_ID }, new { @class = "btn btn-dark btn-sm" })
+                                @Html.ActionLink("Editar", "Crear", "Ticket", new { id = t.TICKET_ID }, new { @class = "btn btn-secondary btn-sm" })
+                                <button type="button" class="btn btn-danger btn-sm">Eliminar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</main>

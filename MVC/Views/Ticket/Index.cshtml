@@ -1,7 +1,99 @@
-﻿
+@model IEnumerable<STP.DataAccess.STP_TICKET>
+
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Eventos disponibles";
+    var tiquetes = Model != null ? Model.ToList() : new List<STP.DataAccess.STP_TICKET>();
+
+    // Se agrupan los tiquetes por evento (no se muestran los inactivos)
+    var eventos = tiquetes
+        .Where(t => t.STP_ESTADO == null || t.STP_ESTADO.NOMBRE_ESTADO != "Inactivo")
+        .GroupBy(t => t.EVENT_NAME)
+        .Select(g => new
+        {
+            Nombre = g.Key,
+            Fecha = g.Min(x => x.EVENT_DATE),
+            Desde = g.Min(x => x.PRICE),
+            Tipos = g.Select(x => x.TICKET_TYPE).Distinct().ToList(),
+            PrimerId = g.First().TICKET_ID
+        })
+        .OrderBy(e => e.Fecha)
+        .ToList();
+
+    var clases = new[] { "concierto", "deportivo", "teatro", "festival" };
+    var tiposFiltro = tiquetes.Select(t => t.TICKET_TYPE).Distinct().OrderBy(t => t).ToList();
 }
 
-<h2>Index</h2>
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">Eventos disponibles</h1>
+            <p class="text-muted mb-0">Total de eventos: @eventos.Count</p>
+        </div>
+        <div>
+            @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", null, new { @class = "btn btn-outline-dark btn-sm" })
+        </div>
+    </div>
 
+    @if (!eventos.Any())
+    {
+        <div class="alert alert-warning" role="alert">
+            No hay eventos disponibles en este momento.
+        </div>
+    }
+    else
+    {
+        <div class="mb-4 d-flex flex-wrap gap-2 align-items-center" id="filtros">
+            <span class="text-muted small me-1">Tipo de tiquete:</span>
+            <button type="button" class="btn btn-dark btn-sm" data-filtro="todos">Todos</button>
+            @foreach (var tipo in tiposFiltro)
+            {
+                <button type="button" class="btn btn-outline-dark btn-sm" data-filtro="@tipo">@tipo</button>
+            }
+        </div>
+
+        <div class="row g-4">
+            @for (int i = 0; i < eventos.Count; i++)
+            {
+                var e = eventos[i];
+                <div class="col-md-6 col-lg-4 evento-item" data-tipos="@string.Join(",", e.Tipos)">
+                    <div class="card h-100 shadow-sm evento-card">
+                        <div class="card-body">
+                            <h2 class="h5">@e.Nombre</h2>
+                            <p class="text-muted small mb-2"> @e.Fecha.ToString("dd/MM/yyyy")</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                @foreach (var tipo in e.Tipos)
+                                {
+                                    var clase = tipo == "VIP" ? "text-bg-warning" : (tipo == "Normal" ? "text-bg-primary" : "text-bg-secondary");
+                                    <span class="badge @clase">@tipo</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                            <span>Desde <strong>@e.Desde.ToString("N0")</strong></span>
+                            @Html.ActionLink("Ver tiquetes", "Comprar", "Ticket", new { id = e.PrimerId }, new { @class = "btn btn-primary btn-sm" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</main>
+
+@section scripts {
+    <script>
+        // Filtro por tipo de tiquete (solo visual)
+        document.querySelectorAll('#filtros button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var filtro = btn.getAttribute('data-filtro');
+                document.querySelectorAll('#filtros button').forEach(function (b) {
+                    b.className = 'btn btn-sm ' + (b === btn ? 'btn-dark' : 'btn-outline-dark');
+                });
+                document.querySelectorAll('.evento-item').forEach(function (item) {
+                    var tipos = item.getAttribute('data-tipos').split(',');
+                    var visible = filtro === 'todos' || tipos.indexOf(filtro) !== -1;
+                    item.style.display = visible ? '' : 'none';
+                });
+            });
+        });
+    </script>
+}
