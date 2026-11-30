@@ -19,8 +19,6 @@ namespace MVC
 
                 defaults: new { controller = "Rol", action = "Index", id = UrlParameter.Optional }
 
-                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
-
             );
         }
     }
