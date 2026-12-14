@@ -8,9 +8,10 @@
     <div class="row justify-content-center">
         <div class="col-lg-6">
             <div class="card shadow-sm">
-                @using (Html.BeginForm("Delete", "Roles", new { id = Model.ROL_ID }, FormMethod.Post))
+                @using (Html.BeginForm("Delete", "Rol", new { id = Model.ROL_ID }, FormMethod.Post))
                 {
                     @Html.AntiForgeryToken()
+
                     <div class="card-header bg-danger text-white">
                         <h1 class="h4 mb-0">Confirmar Eliminación</h1>
                     </div>
@@ -23,7 +24,9 @@
                         </dl>
                     </div>
                     <div class="card-footer text-end">
-                        @Html.ActionLink("Cancelar", "Index", "Roles", null, new { @class = "btn btn-outline-dark btn-sm" })
+                        @Html.ActionLink("Cancelar", "Index", "Rol", null,
+                                 new { @class = "btn btn-outline-dark btn-sm" })
+
                         <button type="submit" class="btn btn-danger btn-sm">Sí Eliminar</button>
                     </div>
                 }

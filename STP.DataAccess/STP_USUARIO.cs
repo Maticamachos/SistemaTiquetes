@@ -28,6 +28,7 @@ namespace STP.DataAccess
         public int ESTADO_ID { get; set; }
         public int ROL_ID { get; set; }
         public Nullable<System.DateTime> ULTIMO_INICIO_SESION { get; set; }
+        public string PASSWORD_HASH { get; set; }
     
         public virtual STP_ESTADO STP_ESTADO { get; set; }
         public virtual STP_ROL STP_ROL { get; set; }

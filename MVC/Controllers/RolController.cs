@@ -1,10 +1,7 @@
-﻿using STP.DataAccess;
-using STP.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System;
 using System.Web.Mvc;
+using STP.DataAccess;
+using STP.Services;
 
 namespace MVC.Controllers
 {
@@ -31,27 +28,63 @@ namespace MVC.Controllers
                 return HttpNotFound();
             }
 
-            return View(rol);
+            return View("DetallesRol", rol);
         }
 
+        [HttpGet]
         public ActionResult Create()
         {
-            return View();
+            return MostrarFormulario(new STP_ROL(), Array.Empty<int>());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(STP_ROL rol)
+        public ActionResult Create(
+            [Bind(Include = "NOMBRE,DESCRIPCION")] STP_ROL rol,
+            int[] pantallaIds)
         {
-            if (ModelState.IsValid)
-            {
+            rol = rol ?? new STP_ROL();
+            rol.NOMBRE = rol.NOMBRE?.Trim();
+            rol.DESCRIPCION = rol.DESCRIPCION?.Trim();
 
-                _rolManager.Add(rol);
-                TempData["Mensaje"] = "Registro creado exitosamente";
-                return RedirectToAction("Index");
+            if (string.IsNullOrWhiteSpace(rol.NOMBRE))
+            {
+                ModelState.AddModelError("NOMBRE", "Ingrese el nombre del rol.");
+            }
+            else if (rol.NOMBRE.Length > 100)
+            {
+                ModelState.AddModelError("NOMBRE", "El nombre admite hasta 100 caracteres.");
             }
 
-            return View(rol);
+            if (rol.DESCRIPCION != null && rol.DESCRIPCION.Length > 100)
+            {
+                ModelState.AddModelError("DESCRIPCION", "La descripción admite hasta 100 caracteres.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return MostrarFormulario(rol, pantallaIds);
+            }
+
+            if (!_rolManager.CrearConPantallas(rol, pantallaIds))
+            {
+                ModelState.AddModelError("pantallaIds", "Seleccione pantallas válidas.");
+                return MostrarFormulario(rol, pantallaIds);
+            }
+
+            TempData["Mensaje"] = "Rol creado correctamente.";
+            return RedirectToAction("Index");
+        }
+
+        private ActionResult MostrarFormulario(STP_ROL rol, int[] pantallaIds)
+        {
+            ViewBag.Pantallas = new MultiSelectList(
+                _rolManager.GetPantallas(),
+                "PANTALLA_ID",
+                "NOMBRE",
+                pantallaIds ?? Array.Empty<int>());
+
+            return View("CrearRol", rol);
         }
 
         public ActionResult Edit(int id)
@@ -62,7 +95,7 @@ namespace MVC.Controllers
                 return HttpNotFound();
             }
 
-            return View(rol);
+            return View("EditRol", rol);
         }
 
         [HttpPost]
@@ -71,7 +104,6 @@ namespace MVC.Controllers
         {
             if (ModelState.IsValid)
             {
-
                 var rolInfoBase = _rolManager.GetRolFromID(rol.ROL_ID);
                 if (rolInfoBase == null)
                 {
@@ -86,7 +118,7 @@ namespace MVC.Controllers
                 return RedirectToAction("Index");
             }
 
-            return View(rol);
+            return View("EditRol", rol);
         }
 
         public ActionResult Delete(int id)
@@ -97,7 +129,7 @@ namespace MVC.Controllers
                 return HttpNotFound();
             }
 
-            return View(rol);
+            return View("EliminarRol", rol);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -113,6 +145,7 @@ namespace MVC.Controllers
             {
                 TempData["Error"] = "No se pudo eliminar el registro porque está siendo utilizado por otros registros.";
             }
+
             return RedirectToAction("Index");
         }
     }

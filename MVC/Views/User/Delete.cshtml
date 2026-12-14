@@ -1,0 +1,36 @@
+﻿@model STP.DataAccess.STP_USUARIO
+
+@{
+    ViewBag.Title = "Eliminar usuario";
+}
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                @using (Html.BeginForm("Delete", "User", new { id = Model.USUARIO_ID }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="card-header bg-danger text-white">
+                        <h1 class="h4 mb-0">Eliminar usuario</h1>
+                    </div>
+
+                    <div class="card-body">
+                        <p>
+                            ¿Desea eliminar a
+                            <strong>@Model.NOMBRE @Model.PRIMER_APELLIDO @Model.SEGUNDO_APELLIDO</strong>?
+                        </p>
+                        <p class="mb-0">@Model.CORREO</p>
+                    </div>
+
+                    <div class="card-footer text-end">
+                        @Html.ActionLink("Cancelar", "Index", "User", null,
+                                 new { @class = "btn btn-outline-dark btn-sm" })
+                        <button type="submit" class="btn btn-danger btn-sm">Sí, eliminar</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</main>
