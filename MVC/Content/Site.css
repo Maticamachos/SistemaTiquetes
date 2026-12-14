@@ -1,8 +1,4 @@
-﻿/* =========================================================
-   Sistema de Tiquetes - Tema visual
-   Se carga DESPUES de bootstrap.css (ver BundleConfig.cs),
-   por eso sobreescribe las variables y clases de Bootstrap.
-   ========================================================= */
+﻿
 
 /* ---------- 1. Variables del tema ---------- */
 :root {
