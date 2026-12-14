@@ -29,5 +29,7 @@ namespace STP.DataAccess
         public virtual DbSet<STP_ROL> STP_ROL { get; set; }
         public virtual DbSet<STP_TICKET> STP_TICKET { get; set; }
         public virtual DbSet<STP_USUARIO> STP_USUARIO { get; set; }
+        public virtual DbSet<PAP_TICKETS> PAP_TICKETS { get; set; }
+        public virtual DbSet<STP_PANTALLA> STP_PANTALLA { get; set; }
     }
 }

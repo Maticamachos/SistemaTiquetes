@@ -4,13 +4,37 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="PAP_TICKETSG8Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="PAP_TICKETSG8Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="PAP_TICKETS">
+          <Key>
+            <PropertyRef Name="TICKET_ID" />
+          </Key>
+          <Property Name="TICKET_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TICKET_CODE" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="EVENT_NAME" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="TICKET_TYPE" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="PRICE" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="CUSTOMER_NAME" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="CUSTOMER_EMAIL" Type="varchar" MaxLength="254" Nullable="false" />
+          <Property Name="EVENT_DATE" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="REGISTRATION_DATE" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="MODIFICATION_DATE" Type="datetime2" Precision="0" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
         <EntityType Name="STP_ESTADO">
           <Key>
             <PropertyRef Name="ESTADO_ID" />
           </Key>
           <Property Name="ESTADO_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="NOMBRE_ESTADO" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="STP_PANTALLA">
+          <Key>
+            <PropertyRef Name="PANTALLA_ID" />
+          </Key>
+          <Property Name="PANTALLA_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CODIGO" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="NOMBRE" Type="nvarchar" MaxLength="80" Nullable="false" />
         </EntityType>
         <EntityType Name="STP_ROL">
           <Key>
@@ -19,6 +43,14 @@
           <Property Name="ROL_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="NOMBRE" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="DESCRIPCION" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="STP_ROL_PANTALLA">
+          <Key>
+            <PropertyRef Name="ROL_ID" />
+            <PropertyRef Name="PANTALLA_ID" />
+          </Key>
+          <Property Name="ROL_ID" Type="int" Nullable="false" />
+          <Property Name="PANTALLA_ID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="STP_TICKET">
           <Key>
@@ -46,7 +78,34 @@
           <Property Name="ESTADO_ID" Type="int" Nullable="false" />
           <Property Name="ROL_ID" Type="int" Nullable="false" />
           <Property Name="ULTIMO_INICIO_SESION" Type="date" />
+          <Property Name="PASSWORD_HASH" Type="varchar" MaxLength="200" />
         </EntityType>
+        <Association Name="FK__STP_ROL_P__PANTA__60A75C0F">
+          <End Role="STP_PANTALLA" Type="Self.STP_PANTALLA" Multiplicity="1" />
+          <End Role="STP_ROL_PANTALLA" Type="Self.STP_ROL_PANTALLA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STP_PANTALLA">
+              <PropertyRef Name="PANTALLA_ID" />
+            </Principal>
+            <Dependent Role="STP_ROL_PANTALLA">
+              <PropertyRef Name="PANTALLA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__STP_ROL_P__ROL_I__5FB337D6">
+          <End Role="STP_ROL" Type="Self.STP_ROL" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="STP_ROL_PANTALLA" Type="Self.STP_ROL_PANTALLA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STP_ROL">
+              <PropertyRef Name="ROL_ID" />
+            </Principal>
+            <Dependent Role="STP_ROL_PANTALLA">
+              <PropertyRef Name="ROL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="PAP_TICKET_ESTADO_FK">
           <End Role="STP_ESTADO" Type="Self.STP_ESTADO" Multiplicity="1" />
           <End Role="STP_TICKET" Type="Self.STP_TICKET" Multiplicity="*" />
@@ -96,10 +155,21 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="PAP_TICKETSG8ModelStoreContainer">
+          <EntitySet Name="PAP_TICKETS" EntityType="Self.PAP_TICKETS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STP_ESTADO" EntityType="Self.STP_ESTADO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="STP_PANTALLA" EntityType="Self.STP_PANTALLA" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STP_ROL" EntityType="Self.STP_ROL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="STP_ROL_PANTALLA" EntityType="Self.STP_ROL_PANTALLA" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STP_TICKET" EntityType="Self.STP_TICKET" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STP_USUARIO" EntityType="Self.STP_USUARIO" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__STP_ROL_P__PANTA__60A75C0F" Association="Self.FK__STP_ROL_P__PANTA__60A75C0F">
+            <End Role="STP_PANTALLA" EntitySet="STP_PANTALLA" />
+            <End Role="STP_ROL_PANTALLA" EntitySet="STP_ROL_PANTALLA" />
+          </AssociationSet>
+          <AssociationSet Name="FK__STP_ROL_P__ROL_I__5FB337D6" Association="Self.FK__STP_ROL_P__ROL_I__5FB337D6">
+            <End Role="STP_ROL" EntitySet="STP_ROL" />
+            <End Role="STP_ROL_PANTALLA" EntitySet="STP_ROL_PANTALLA" />
+          </AssociationSet>
           <AssociationSet Name="PAP_TICKET_ESTADO_FK" Association="Self.PAP_TICKET_ESTADO_FK">
             <End Role="STP_ESTADO" EntitySet="STP_ESTADO" />
             <End Role="STP_TICKET" EntitySet="STP_TICKET" />
@@ -117,8 +187,7 @@
             <End Role="STP_USUARIO" EntitySet="STP_USUARIO" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="PAP_TICKETSG8Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -139,6 +208,7 @@
           <Property Name="NOMBRE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="DESCRIPCION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="STP_USUARIO" Relationship="Self.PAP_USUARIO_ROL_FK" FromRole="STP_ROL" ToRole="STP_USUARIO" />
+          <NavigationProperty Name="Pantallas" Relationship="PAP_TICKETSG8Model.STP_ROL_PANTALLA" FromRole="STP_ROL" ToRole="STP_PANTALLA" />
         </EntityType>
         <EntityType Name="STP_TICKET">
           <Key>
@@ -171,6 +241,7 @@
           <NavigationProperty Name="STP_ESTADO" Relationship="Self.PAP_USUARIO_ESTADO_FK" FromRole="STP_USUARIO" ToRole="STP_ESTADO" />
           <NavigationProperty Name="STP_ROL" Relationship="Self.PAP_USUARIO_ROL_FK" FromRole="STP_USUARIO" ToRole="STP_ROL" />
           <NavigationProperty Name="STP_TICKET" Relationship="Self.PAP_TICKET_USUARIO_FK" FromRole="STP_USUARIO" ToRole="STP_TICKET" />
+          <Property Name="PASSWORD_HASH" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="PAP_TICKET_ESTADO_FK">
           <End Role="STP_ESTADO" Type="Self.STP_ESTADO" Multiplicity="1" />
@@ -241,7 +312,42 @@
             <End Role="STP_USUARIO" EntitySet="STP_USUARIO" />
             <End Role="STP_TICKET" EntitySet="STP_TICKET" />
           </AssociationSet>
+          <EntitySet Name="PAP_TICKETS" EntityType="PAP_TICKETSG8Model.PAP_TICKETS" />
+          <EntitySet Name="STP_PANTALLA" EntityType="PAP_TICKETSG8Model.STP_PANTALLA" />
+          <AssociationSet Name="STP_ROL_PANTALLA" Association="PAP_TICKETSG8Model.STP_ROL_PANTALLA">
+            <End Role="STP_PANTALLA" EntitySet="STP_PANTALLA" />
+            <End Role="STP_ROL" EntitySet="STP_ROL" />
+          </AssociationSet>
         </EntityContainer>
+        <EntityType Name="PAP_TICKETS">
+          <Key>
+            <PropertyRef Name="TICKET_ID" />
+          </Key>
+          <Property Name="TICKET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TICKET_CODE" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="EVENT_NAME" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="TICKET_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PRICE" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="CUSTOMER_NAME" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMER_EMAIL" Type="String" Nullable="false" MaxLength="254" FixedLength="false" Unicode="false" />
+          <Property Name="EVENT_DATE" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="REGISTRATION_DATE" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="MODIFICATION_DATE" Type="DateTime" Precision="0" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="STP_PANTALLA">
+          <Key>
+            <PropertyRef Name="PANTALLA_ID" />
+          </Key>
+          <Property Name="PANTALLA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CODIGO" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="NOMBRE" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="STP_ROL" Relationship="PAP_TICKETSG8Model.STP_ROL_PANTALLA" FromRole="STP_PANTALLA" ToRole="STP_ROL" />
+        </EntityType>
+        <Association Name="STP_ROL_PANTALLA">
+          <End Type="PAP_TICKETSG8Model.STP_PANTALLA" Role="STP_PANTALLA" Multiplicity="*" />
+          <End Type="PAP_TICKETSG8Model.STP_ROL" Role="STP_ROL" Multiplicity="*" />
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -283,6 +389,7 @@
           <EntitySetMapping Name="STP_USUARIO">
             <EntityTypeMapping TypeName="PAP_TICKETSG8Model.STP_USUARIO">
               <MappingFragment StoreEntitySet="STP_USUARIO">
+                <ScalarProperty Name="PASSWORD_HASH" ColumnName="PASSWORD_HASH" />
                 <ScalarProperty Name="USUARIO_ID" ColumnName="USUARIO_ID" />
                 <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
                 <ScalarProperty Name="PRIMER_APELLIDO" ColumnName="PRIMER_APELLIDO" />
@@ -294,6 +401,40 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="PAP_TICKETS">
+            <EntityTypeMapping TypeName="PAP_TICKETSG8Model.PAP_TICKETS">
+              <MappingFragment StoreEntitySet="PAP_TICKETS">
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="MODIFICATION_DATE" ColumnName="MODIFICATION_DATE" />
+                <ScalarProperty Name="REGISTRATION_DATE" ColumnName="REGISTRATION_DATE" />
+                <ScalarProperty Name="EVENT_DATE" ColumnName="EVENT_DATE" />
+                <ScalarProperty Name="CUSTOMER_EMAIL" ColumnName="CUSTOMER_EMAIL" />
+                <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="TICKET_TYPE" ColumnName="TICKET_TYPE" />
+                <ScalarProperty Name="EVENT_NAME" ColumnName="EVENT_NAME" />
+                <ScalarProperty Name="TICKET_CODE" ColumnName="TICKET_CODE" />
+                <ScalarProperty Name="TICKET_ID" ColumnName="TICKET_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STP_PANTALLA">
+            <EntityTypeMapping TypeName="PAP_TICKETSG8Model.STP_PANTALLA">
+              <MappingFragment StoreEntitySet="STP_PANTALLA">
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="PANTALLA_ID" ColumnName="PANTALLA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="STP_ROL_PANTALLA" TypeName="PAP_TICKETSG8Model.STP_ROL_PANTALLA" StoreEntitySet="STP_ROL_PANTALLA">
+            <EndProperty Name="STP_ROL">
+              <ScalarProperty Name="ROL_ID" ColumnName="ROL_ID" />
+            </EndProperty>
+            <EndProperty Name="STP_PANTALLA">
+              <ScalarProperty Name="PANTALLA_ID" ColumnName="PANTALLA_ID" />
+            </EndProperty>
+          </AssociationSetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

@@ -18,6 +18,7 @@ namespace STP.DataAccess
         public STP_ROL()
         {
             this.STP_USUARIO = new HashSet<STP_USUARIO>();
+            this.Pantallas = new HashSet<STP_PANTALLA>();
         }
     
         public int ROL_ID { get; set; }
@@ -26,5 +27,7 @@ namespace STP.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<STP_USUARIO> STP_USUARIO { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<STP_PANTALLA> Pantallas { get; set; }
     }
 }

@@ -13,6 +13,9 @@
         <AssociationConnector Association="PAP_TICKETSG8Model.PAP_USUARIO_ESTADO_FK" ManuallyRouted="false" />
         <AssociationConnector Association="PAP_TICKETSG8Model.PAP_USUARIO_ROL_FK" ManuallyRouted="false" />
         <AssociationConnector Association="PAP_TICKETSG8Model.PAP_TICKET_USUARIO_FK" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="PAP_TICKETSG8Model.PAP_TICKETS" Width="1.5" PointX="8.375" PointY="0.75" />
+        <EntityTypeShape EntityType="PAP_TICKETSG8Model.STP_PANTALLA" Width="1.5" PointX="1.5" PointY="0.875" />
+        <AssociationConnector Association="PAP_TICKETSG8Model.STP_ROL_PANTALLA" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

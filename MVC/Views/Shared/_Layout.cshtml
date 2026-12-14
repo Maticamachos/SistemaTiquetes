@@ -1,34 +1,53 @@
-﻿<!DOCTYPE html>
-<html>
+﻿@{
+    // Se detecta la pagina actual para resaltar el enlace activo del menu
+    var ctrl = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+    var act = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+    Func<string, bool> esCtrl = n => string.Equals(ctrl, n, StringComparison.OrdinalIgnoreCase);
+    bool adminTicket = esCtrl("Ticket") &&
+        (string.Equals(act, "Administrar", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(act, "Crear", StringComparison.OrdinalIgnoreCase));
+    Func<bool, string> nav = activo => activo ? "nav-link active" : "nav-link";
+
+    // Version del archivo CSS (cambia cada vez que se guarda) para que el navegador nunca use una copia vieja en cache
+    Func<string, string> ver = ruta => System.IO.File.GetLastWriteTimeUtc(Server.MapPath(ruta)).Ticks.ToString();
+}
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
-    @Styles.Render("~/Content/css")
+    <meta name="theme-color" content="#0f172a">
+    <title>@ViewBag.Title - Sistema de Tiquetes</title>
+    <link href="~/Content/bootstrap.css?v=@ver("~/Content/bootstrap.css")" rel="stylesheet" />
+    <link href="~/Content/Site.css?v=@ver("~/Content/Site.css")" rel="stylesheet" />
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
         <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+            @Html.ActionLink("Sistema de Tiquetes", "Index", "Ticket", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" title="Mostrar menú"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Mostrar menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+            <div id="navbarSupportedContent" class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-
-
-                    <li>@Html.ActionLink("Account", "Login", "Account", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Eventos", "Index", "Ticket", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Usuarios", "Index", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Status", "Index", "Status", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Rol", "Index", "Rol", new { area = "" }, new { @class = "nav-link" })</li>
-
-
-
-
+                    <li class="nav-item">
+                        @Html.ActionLink("Eventos", "Index", "Ticket", new { area = "" }, new { @class = nav(esCtrl("Ticket") && !adminTicket) })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", new { area = "" }, new { @class = nav(adminTicket) })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Usuarios", "Index", "User", new { area = "" }, new { @class = nav(esCtrl("User")) })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Estados", "Index", "Status", new { area = "" }, new { @class = nav(esCtrl("Status")) })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Roles y permisos", "Index", "Rol", new { area = "" }, new { @class = nav(esCtrl("Rol")) })
+                    </li>
                 </ul>
             </div>
         </div>
@@ -37,7 +56,7 @@
         @RenderBody()
         <hr />
         <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+            <p>&copy; @DateTime.Now.Year - Sistema de Tiquetes</p>
         </footer>
     </div>
 

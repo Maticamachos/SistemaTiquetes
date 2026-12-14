@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using STP.Models;
-using STP.Repositories;
+﻿using System.Collections.Generic;
 using STP.DataAccess;
+using STP.Repositories;
 
 namespace STP.Services
 {
@@ -33,6 +28,16 @@ namespace STP.Services
             _repository.Add(rol);
         }
 
+        public IEnumerable<STP_PANTALLA> GetPantallas()
+        {
+            return _repository.GetPantallas();
+        }
+
+        public bool CrearConPantallas(STP_ROL rol, int[] pantallaIds)
+        {
+            return _repository.CrearConPantallas(rol, pantallaIds);
+        }
+
         public void Update(STP_ROL rol)
         {
             _repository.Update(rol);
@@ -44,4 +49,3 @@ namespace STP.Services
         }
     }
 }
-

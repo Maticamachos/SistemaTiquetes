@@ -1,11 +1,6 @@
-﻿using STP.Models;
-using STP.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using STP.DataAccess;
+using STP.Repositories;
 
 namespace STP.Services
 {
@@ -16,9 +11,6 @@ namespace STP.Services
         public UserManager()
         {
             _repository = new UserRepository();
-
-
-
         }
 
         public IEnumerable<STP_USUARIO> GetAllUsuariosFromDataModel()
@@ -39,6 +31,11 @@ namespace STP.Services
         public void Update(STP_USUARIO usuario)
         {
             _repository.Update(usuario);
+        }
+
+        public void GuardarCambios()
+        {
+            _repository.Save();
         }
 
         public void Delete(int id)

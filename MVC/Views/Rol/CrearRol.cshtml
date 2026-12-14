@@ -2,30 +2,68 @@
 
 @{
     ViewBag.Title = "Crear Nuevo Rol";
+    var pantallas = (System.Web.Mvc.MultiSelectList)ViewBag.Pantallas;
 }
 
 <main class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-6">
             <div class="card shadow-sm">
-                @using (Html.BeginForm("Create", "Roles", FormMethod.Post))
+                @using (Html.BeginForm("Create", "Rol", FormMethod.Post))
                 {
                     @Html.AntiForgeryToken()
+
                     <div class="card-header bg-dark text-white">
                         <h1 class="h4 mb-0">Crear Nuevo Rol</h1>
                     </div>
+
                     <div class="card-body">
                         <div class="mb-3">
-                            <label class="form-label">Nombre</label>
-                            @Html.TextBoxFor(m => m.NOMBRE, new { @class = "form-control", required = "required" })
+                            @Html.LabelFor(m => m.NOMBRE, "Nombre", new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.NOMBRE, new
+                            {
+                                @class = "form-control",
+                                required = "required",
+                                maxlength = 100
+                            })
+                            @Html.ValidationMessageFor(m => m.NOMBRE, "", new { @class = "text-danger" })
                         </div>
+
                         <div class="mb-3">
-                            <label class="form-label">Descripción</label>
-                            @Html.TextBoxFor(m => m.DESCRIPCION, new { @class = "form-control" })
+                            @Html.LabelFor(m => m.DESCRIPCION, "Descripción", new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.DESCRIPCION, new
+                            {
+                                @class = "form-control",
+                                maxlength = 100
+                            })
+                            @Html.ValidationMessageFor(m => m.DESCRIPCION, "", new { @class = "text-danger" })
                         </div>
+
+                        <fieldset class="mb-3">
+                            <legend class="h6">Pantallas permitidas</legend>
+
+                            @foreach (var pantalla in pantallas)
+                            {
+                                var id = "pantalla-" + pantalla.Value;
+
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="@id"
+                                           name="pantallaIds"
+                                           value="@pantalla.Value"
+                                           checked="@pantalla.Selected" />
+                                    <label class="form-check-label" for="@id">@pantalla.Text</label>
+                                </div>
+                            }
+
+                            @Html.ValidationMessage("pantallaIds", "", new { @class = "text-danger" })
+                        </fieldset>
                     </div>
+
                     <div class="card-footer text-end">
-                        @Html.ActionLink("Cancelar", "Index", "Roles", null, new { @class = "btn btn-outline-dark btn-sm" })
+                        @Html.ActionLink("Cancelar", "Index", "Rol", null,
+                                 new { @class = "btn btn-outline-dark btn-sm" })
                         <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
                     </div>
                 }

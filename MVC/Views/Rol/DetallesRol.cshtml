@@ -18,8 +18,11 @@
                     </dl>
                 </div>
                 <div class="card-footer text-end">
-                    @Html.ActionLink("Editar", "Edit", "Roles", new { id = Model.ROL_ID }, new { @class = "btn btn-secondary btn-sm" })
-                    @Html.ActionLink("Volver al listado", "Index", "Roles", null, new { @class = "btn btn-outline-dark btn-sm" })
+                    @Html.ActionLink("Editar", "Edit", "Rol", new { id = Model.ROL_ID },
+                             new { @class = "btn btn-secondary btn-sm" })
+
+                    @Html.ActionLink("Volver al listado", "Index", "Rol", null,
+                             new { @class = "btn btn-outline-dark btn-sm" })
                 </div>
             </div>
         </div>

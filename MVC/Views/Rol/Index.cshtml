@@ -12,7 +12,8 @@
             <p class="text-muted mb-0">Total de registros: @roles.Count</p>
         </div>
         <div>
-            @Html.ActionLink("Agregar Nuevo Rol", "Create", "Roles", null, new { @class = "btn btn-primary btn-sm" })
+            @Html.ActionLink("Agregar Nuevo Rol", "Create", "Rol", null,
+                     new { @class = "btn btn-primary btn-sm" })
         </div>
     </div>
 
@@ -52,9 +53,14 @@
                             <td>@rol.NOMBRE</td>
                             <td>@rol.DESCRIPCION</td>
                             <td class="text-end">
-                                @Html.ActionLink("Detalle", "Details", "Roles", new { id = rol.ROL_ID }, new { @class = "btn btn-dark btn-sm" })
-                                @Html.ActionLink("Editar", "Edit", "Roles", new { id = rol.ROL_ID }, new { @class = "btn btn-secondary btn-sm" })
-                                @Html.ActionLink("Eliminar", "Delete", "Roles", new { id = rol.ROL_ID }, new { @class = "btn btn-danger btn-sm" })
+                                @Html.ActionLink("Detalle", "Details", "Rol", new { id = rol.ROL_ID },
+                                         new { @class = "btn btn-dark btn-sm" })
+
+                                @Html.ActionLink("Editar", "Edit", "Rol", new { id = rol.ROL_ID },
+                                         new { @class = "btn btn-secondary btn-sm" })
+
+                                @Html.ActionLink("Eliminar", "Delete", "Rol", new { id = rol.ROL_ID },
+                                         new { @class = "btn btn-danger btn-sm" })
                             </td>
                         </tr>
                     }
