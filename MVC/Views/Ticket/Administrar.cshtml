@@ -17,6 +17,13 @@
         </div>
     </div>
 
+    @if (TempData["MensajeTiquete"] != null)
+{
+    <div class="alert alert-success" role="status">
+        @TempData["MensajeTiquete"]
+    </div>
+}
+
     @if (!tiquetes.Any())
     {
         <div class="alert alert-warning" role="alert">
@@ -51,11 +58,23 @@
                             <td>@t.PRICE.ToString("N0")</td>
                             <td>@t.EVENT_DATE.ToString("dd/MM/yyyy")</td>
                             <td><span class="badge @estadoClase">@nombreEstado</span></td>
-                            <td class="text-end">
-                                @Html.ActionLink("Detalle", "Comprar", "Ticket", new { id = t.TICKET_ID }, new { @class = "btn btn-dark btn-sm" })
-                                @Html.ActionLink("Editar", "Crear", "Ticket", new { id = t.TICKET_ID }, new { @class = "btn btn-secondary btn-sm" })
-                                <button type="button" class="btn btn-danger btn-sm">Eliminar</button>
-                            </td>
+                           <td class="text-end">
+    @Html.ActionLink("Detalle", "Detalle", "Ticket",
+        new { id = t.TICKET_ID }, new { @class = "btn btn-dark btn-sm" })
+
+    @Html.ActionLink("Editar", "Editar", "Ticket",
+        new { id = t.TICKET_ID }, new { @class = "btn btn-secondary btn-sm" })
+
+    @using (Html.BeginForm("Eliminar", "Ticket", new { id = t.TICKET_ID },
+        FormMethod.Post, new {
+            @class = "d-inline",
+            onsubmit = "return confirm('¿Querés eliminar este tiquete?');"
+        }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+    }
+</td>
                         </tr>
                     }
                 </tbody>

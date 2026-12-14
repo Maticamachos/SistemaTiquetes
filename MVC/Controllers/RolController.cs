@@ -8,6 +8,7 @@ using System.Web.Mvc;
 
 namespace MVC.Controllers
 {
+    [Administrador]
     public class RolController : Controller
     {
         private readonly RolManager _rolManager;

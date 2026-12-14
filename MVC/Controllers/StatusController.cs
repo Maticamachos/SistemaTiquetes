@@ -8,6 +8,7 @@ using STP.Services;
 
 namespace MVC.Controllers
 {
+    [Administrador]
     public class StatusController : Controller
     {
         private readonly StatusManager _estadoManager;

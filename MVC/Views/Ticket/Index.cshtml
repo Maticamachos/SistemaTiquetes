@@ -37,9 +37,13 @@
                 <div><strong>@tiposFiltro.Count</strong><span>tipos de tiquete</span></div>
             </div>
         </div>
-        <div class="hero-actions">
-            @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", null, new { @class = "btn btn-outline-dark btn-sm" })
-        </div>
+        @if (MVC.Controllers.AdministradorAttribute.EsAdministrador(ViewContext.HttpContext))
+        {
+            <div class="hero-actions">
+                @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", null,
+                    new { @class = "btn btn-outline-dark btn-sm" })
+            </div>
+        }
     </section>
 
     @if (!eventos.Any())

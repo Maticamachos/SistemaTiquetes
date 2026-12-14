@@ -1,0 +1,61 @@
+﻿@model MVC.Models.PerfilViewModel
+
+@{
+    ViewBag.Title = "Mi perfil";
+}
+
+<main class="container py-5">
+    <section class="card shadow mx-auto overflow-hidden" style="max-width: 580px;">
+        <header class="p-4"
+                style="background: linear-gradient(120deg, #192442, #4338ca 65%, #7e22ce);">
+            <h1 class="h2 mb-0 text-white">Mi perfil</h1>
+        </header>
+
+        <div class="card-body p-4">
+            @if (TempData["MensajePerfil"] != null)
+            {
+                <div class="alert alert-success" role="status">
+                    @TempData["MensajePerfil"]
+                </div>
+            }
+
+            @using (Html.BeginForm("Perfil", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nombre,
+                             new { @class = "form-control", maxlength = "100" })
+                    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.PrimerApellido, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.PrimerApellido,
+                             new { @class = "form-control", maxlength = "100" })
+                    @Html.ValidationMessageFor(m => m.PrimerApellido, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.SegundoApellido, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.SegundoApellido,
+                             new { @class = "form-control", maxlength = "100" })
+                    @Html.ValidationMessageFor(m => m.SegundoApellido, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Correo,
+                             new { @class = "form-control", @readonly = "readonly" })
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+                @Html.ActionLink("Volver a eventos", "Index", "Ticket", null,
+                         new { @class = "btn btn-outline-secondary" })
+            }
+        </div>
+    </section>
+</main>

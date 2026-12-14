@@ -7,6 +7,7 @@ using STP.Services;
 
 namespace MVC.Controllers
 {
+    [Administrador]
     public class UserController : Controller
     {
         private readonly UserManager _userManager;

@@ -31,11 +31,56 @@
             </button>
             <div id="navbarSupportedContent" class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">@Html.ActionLink("Eventos", "Index", "Ticket", new { area = "" }, new { @class = nav(esCtrl("Ticket") && !adminTicket) })</li>
-                    <li class="nav-item">@Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", new { area = "" }, new { @class = nav(adminTicket) })</li>
-                    <li class="nav-item">@Html.ActionLink("Usuarios", "Index", "User", new { area = "" }, new { @class = nav(esCtrl("User")) })</li>
-                    <li class="nav-item">@Html.ActionLink("Estados", "Index", "Status", new { area = "" }, new { @class = nav(esCtrl("Status")) })</li>
-                    <li class="nav-item">@Html.ActionLink("Roles", "Index", "Rol", new { area = "" }, new { @class = nav(esCtrl("Rol")) })</li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Eventos", "Index", "Ticket", new { area = "" },
+                            new { @class = nav(esCtrl("Ticket") && !adminTicket) })
+                    </li>
+
+                    @if (MVC.Controllers.AdministradorAttribute.EsAdministrador(ViewContext.HttpContext))
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket",
+                                new { area = "" }, new { @class = nav(adminTicket) })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Usuarios", "Index", "User", new { area = "" },
+                                new { @class = nav(esCtrl("User")) })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Estados", "Index", "Status", new { area = "" },
+                                new { @class = nav(esCtrl("Status")) })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Roles", "Index", "Rol", new { area = "" },
+                                new { @class = nav(esCtrl("Rol")) })
+                        </li>
+                    }
+
+                    @if (Request.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Mi perfil", "Perfil", "Account",
+                                new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        @if (Request.IsAuthenticated)
+                        {
+                            using (Html.BeginForm("Logout", "Account", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-light btn-sm">
+                                    Cerrar sesión
+                                </button>
+                            }
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Iniciar sesión", "Login", "Account", null,
+                                new { @class = "nav-link" })
+                        }
+                    </li>
                 </ul>
             </div>
         </div>
