@@ -1,0 +1,97 @@
+﻿@model IEnumerable<STP.DataAccess.STP_TICKET>
+
+@{
+    ViewBag.Title = "Tiquetes del evento";
+}
+
+<style>
+    .event-tickets .event-heading {
+        padding: 2rem;
+        border-radius: 1rem;
+        background: linear-gradient(120deg, #192442, #4338ca 65%, #7e22ce);
+        color: #fff;
+        box-shadow: 0 12px 28px rgba(49, 46, 129, .2);
+    }
+
+    .event-tickets .ticket-card {
+        overflow: hidden;
+        height: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+    }
+
+    .event-tickets .ticket-band {
+        padding: 1rem 1.25rem;
+        background: linear-gradient(110deg, #1d4ed8, #4338ca);
+        color: #fff;
+    }
+
+    .event-tickets .ticket-card-vip .ticket-band {
+        background: linear-gradient(110deg, #fde68a, #f59e0b);
+        color: #451a03;
+    }
+
+    .event-tickets .ticket-price {
+        color: #3730a3;
+        font-size: 1.65rem;
+        font-weight: 700;
+    }
+
+    .event-tickets .ticket-card-vip .ticket-price {
+        color: #92400e;
+    }
+
+    .event-tickets .ticket-date {
+        color: #475569;
+    }
+</style>
+
+<main class="container event-tickets py-4">
+    <header class="event-heading mb-4">
+        <p class="mb-2">Tiquetes del evento</p>
+        <h1 class="h2 mb-0 text-white">@ViewBag.NombreEvento</h1>
+    </header>
+
+    <div class="row g-3 mb-4">
+        @foreach (var tiquete in Model)
+        {
+            var estado = tiquete.STP_ESTADO == null
+                ? "Sin estado"
+                : tiquete.STP_ESTADO.NOMBRE_ESTADO;
+
+            var esVip = string.Equals(
+                tiquete.TICKET_TYPE.Trim(), "VIP", StringComparison.OrdinalIgnoreCase);
+
+            var claseEstado = estado == "Activo"
+                ? "text-bg-success"
+                : estado == "Agotado" ? "text-bg-danger" : "text-bg-secondary";
+
+            <div class="col-12 col-sm-6 col-xl-4">
+                <article class="ticket-card @(esVip ? "ticket-card-vip" : "")">
+                    <header class="ticket-band">
+                        <h2 class="h5 mb-0">@tiquete.TICKET_TYPE</h2>
+                    </header>
+
+                    <div class="p-4">
+                        <p class="ticket-date mb-2">
+                            @tiquete.EVENT_DATE.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <p class="ticket-price mb-3">
+                            ₡@tiquete.PRICE.ToString("N2")
+                        </p>
+
+                        <span class="badge rounded-pill @claseEstado">
+                            @estado
+                        </span>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+
+    @Html.ActionLink("Volver a eventos", "Index", null,
+            new { @class = "btn btn-outline-primary" })
+</main>

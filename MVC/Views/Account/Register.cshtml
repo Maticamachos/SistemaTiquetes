@@ -1,115 +1,80 @@
-﻿@model MVC.Models.RegisterViewModel
+﻿@model MVC.Models.RegistroViewModel
 
 @{
     ViewBag.Title = "Crear cuenta";
 }
 
-<div class="row justify-content-center py-5">
-    <div class="col-12 col-md-7 col-lg-5">
-        <section class="card border-0 shadow-sm rounded-4 p-4">
-            <div class="card-body">
-                <p class="text-primary fw-bold small">
-                    SISTEMA DE TIQUETES
-                </p>
+<main class="container py-5">
+    <section class="card shadow mx-auto overflow-hidden" style="max-width: 580px;">
+        <header class="p-4"
+                style="background: linear-gradient(120deg, #192442, #4338ca 65%, #7e22ce);">
+            <p class="mb-2 text-white">Sistema de Tiquetes</p>
+            <h1 class="h2 mb-0 text-white">Crear cuenta</h1>
+        </header>
 
-                <h1 class="h2 fw-bold">Creá tu cuenta</h1>
+        <div class="card-body p-4">
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                <p class="text-muted mb-4">
-                    Completá tus datos para registrarte.
-                </p>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nombre,
+                             new { @class = "form-control", autocomplete = "given-name" })
+                    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                </div>
 
-                @if (ViewBag.Mensaje != null)
-                {
-                    <div class="alert alert-info" role="status">
-                        @ViewBag.Mensaje
-                    </div>
-                }
-
-                @using (Html.BeginForm(
-                    "Register", "Account", FormMethod.Post))
-                {
-                    @Html.AntiForgeryToken()
-
-                    @Html.ValidationSummary(
-                             true, "", new { @class = "text-danger" })
-
-                    <div class="mb-3">
-                        @Html.LabelFor(
-                                 m => m.Email,
-                                 new { @class = "form-label" })
-
-                        @Html.TextBoxFor(
-                                 m => m.Email,
-                                 new
-                                 {
-                                     @class = "form-control w-100",
-                                     style = "max-width:none",
-                                     type = "email",
-                                     placeholder = "nombre@correo.com",
-                                     autocomplete = "username"
-                                 })
-
-                        @Html.ValidationMessageFor(
-                                 m => m.Email, "",
-                                 new { @class = "text-danger small" })
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        @Html.LabelFor(m => m.PrimerApellido, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.PrimerApellido, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.PrimerApellido, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="mb-3">
-                        @Html.LabelFor(
-                                 m => m.Password,
-                                 new { @class = "form-label" })
-
-                        @Html.PasswordFor(
-                                 m => m.Password,
-                                 new
-                                 {
-                                     @class = "form-control w-100",
-                                     style = "max-width:none",
-                                     placeholder = "Mínimo 8 caracteres",
-                                     autocomplete = "new-password"
-                                 })
-
-                        @Html.ValidationMessageFor(
-                                 m => m.Password, "",
-                                 new { @class = "text-danger small" })
+                    <div class="col-sm-6 mb-3">
+                        @Html.LabelFor(m => m.SegundoApellido, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.SegundoApellido, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.SegundoApellido, "", new { @class = "text-danger" })
                     </div>
+                </div>
 
-                    <div class="mb-4">
-                        @Html.LabelFor(
-                                 m => m.ConfirmPassword,
-                                 new { @class = "form-label" })
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Correo,
+                             new { @class = "form-control", type = "email", autocomplete = "email" })
+                    @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+                </div>
 
-                        @Html.PasswordFor(
-                                 m => m.ConfirmPassword,
-                                 new
-                                 {
-                                     @class = "form-control w-100",
-                                     style = "max-width:none",
-                                     placeholder = "Repetí tu contraseña",
-                                     autocomplete = "new-password"
-                                 })
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contrasena, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Contrasena,
+                             new
+                             {
+                                 @class = "form-control",
+                                 autocomplete = "new-password",
+                                 aria_describedby = "ayuda-contrasena"
+                             })
+                    <div id="ayuda-contrasena" class="form-text">Usá al menos 12 caracteres.</div>
+                    @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+                </div>
 
-                        @Html.ValidationMessageFor(
-                                 m => m.ConfirmPassword, "",
-                                 new { @class = "text-danger small" })
-                    </div>
+                <div class="mb-4">
+                    @Html.LabelFor(m => m.ConfirmarContrasena, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.ConfirmarContrasena,
+                             new { @class = "form-control", autocomplete = "new-password" })
+                    @Html.ValidationMessageFor(m => m.ConfirmarContrasena, "", new { @class = "text-danger" })
+                </div>
 
-                    <button type="submit"
-                            class="btn btn-primary w-100 py-2">
-                        Crear cuenta
-                    </button>
-                }
+                <button type="submit" class="btn btn-primary w-100"
+                        style="background-color: #4338ca; border-color: #4338ca;">
+                    Crear cuenta
+                </button>
+            }
 
-                <p class="text-center mt-4 mb-0">
-                    ¿Ya tenés cuenta?
-                    @Html.ActionLink(
-                             "Iniciá sesión", "Login", "Account")
-                </p>
+            <div class="text-center mt-3">
+                @Html.ActionLink("Volver a iniciar sesión", "Login", "Account")
             </div>
-        </section>
-    </div>
-</div>
-
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}
+        </div>
+    </section>
+</main>

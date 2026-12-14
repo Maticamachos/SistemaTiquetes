@@ -1,0 +1,46 @@
+﻿@model STP.DataAccess.STP_TICKET
+
+@{
+    ViewBag.Title = "Detalle del tiquete";
+    var estado = Model.STP_ESTADO == null ? "Sin estado" : Model.STP_ESTADO.NOMBRE_ESTADO;
+    var modificacion = Model.MODIFICATION_DATE.HasValue
+        ? Model.MODIFICATION_DATE.Value.ToString("dd/MM/yyyy")
+        : "Sin modificaciones";
+}
+
+<main class="container py-4">
+    <div class="card shadow-sm mx-auto" style="max-width: 640px;">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-4">Detalle del tiquete #@Model.TICKET_ID</h1>
+
+            <dl class="row">
+                <dt class="col-sm-5">Evento</dt>
+                <dd class="col-sm-7">@Model.EVENT_NAME</dd>
+
+                <dt class="col-sm-5">Tipo</dt>
+                <dd class="col-sm-7">@Model.TICKET_TYPE</dd>
+
+                <dt class="col-sm-5">Precio</dt>
+                <dd class="col-sm-7">₡@Model.PRICE.ToString("N2")</dd>
+
+                <dt class="col-sm-5">Fecha del evento</dt>
+                <dd class="col-sm-7">@Model.EVENT_DATE.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-5">Estado</dt>
+                <dd class="col-sm-7">@estado</dd>
+
+                <dt class="col-sm-5">Fecha de registro</dt>
+                <dd class="col-sm-7">@Model.REGISTRATION_DATE.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-5">Última modificación</dt>
+                <dd class="col-sm-7">@modificacion</dd>
+            </dl>
+
+            @Html.ActionLink("Editar", "Editar", new { id = Model.TICKET_ID },
+                     new { @class = "btn btn-primary" })
+
+            @Html.ActionLink("Volver al listado", "Administrar", null,
+                     new { @class = "btn btn-outline-secondary" })
+        </div>
+    </div>
+</main>

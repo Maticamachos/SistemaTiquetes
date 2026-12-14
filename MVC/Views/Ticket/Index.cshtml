@@ -21,18 +21,30 @@
 
     var clases = new[] { "concierto", "deportivo", "teatro", "festival" };
     var tiposFiltro = tiquetes.Select(t => t.TICKET_TYPE).Distinct().OrderBy(t => t).ToList();
+
+    var meses = new[] { "ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SET", "OCT", "NOV", "DIC" };
+    var dias = new[] { "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado" };
 }
 
 <main class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="h2 mb-1">Eventos disponibles</h1>
-            <p class="text-muted mb-0">Total de eventos: @eventos.Count</p>
+    <section class="hero">
+        <div class="hero-text">
+            <span class="hero-eyebrow">Sistema de Tiquetes</span>
+            <h1>Encuentra tu próximo evento</h1>
+            <p>Conciertos, deportes, teatro y festivales. Elige tu evento y asegura tu lugar.</p>
+            <div class="hero-stats">
+                <div><strong>@eventos.Count</strong><span>eventos disponibles</span></div>
+                <div><strong>@tiposFiltro.Count</strong><span>tipos de tiquete</span></div>
+            </div>
         </div>
-        <div>
-            @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", null, new { @class = "btn btn-outline-dark btn-sm" })
-        </div>
-    </div>
+        @if (MVC.Controllers.AdministradorAttribute.EsAdministrador(ViewContext.HttpContext))
+        {
+            <div class="hero-actions">
+                @Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", null,
+                    new { @class = "btn btn-outline-dark btn-sm" })
+            </div>
+        }
+    </section>
 
     @if (!eventos.Any())
     {
@@ -55,11 +67,19 @@
             @for (int i = 0; i < eventos.Count; i++)
             {
                 var e = eventos[i];
+                var diaTxt = dias[(int)e.Fecha.DayOfWeek];
+                var mesTxt = meses[e.Fecha.Month - 1];
                 <div class="col-md-6 col-lg-4 evento-item" data-tipos="@string.Join(",", e.Tipos)">
                     <div class="card h-100 shadow-sm evento-card">
+                        <div class="evento-cover">
+                            <div class="evento-fecha">
+                                <span class="dia">@e.Fecha.ToString("dd")</span>
+                                <span class="mes">@mesTxt</span>
+                            </div>
+                        </div>
                         <div class="card-body">
                             <h2 class="h5">@e.Nombre</h2>
-                            <p class="text-muted small mb-2"> @e.Fecha.ToString("dd/MM/yyyy")</p>
+                            <p class="text-muted small mb-2">@diaTxt &middot; @e.Fecha.ToString("dd/MM/yyyy")</p>
                             <div class="d-flex flex-wrap gap-1">
                                 @foreach (var tipo in e.Tipos)
                                 {
