@@ -1,0 +1,57 @@
+@model IEnumerable<STP.DataAccess.STP_USUARIO>
+
+@{
+    ViewBag.Title = "Gestion de Usuarios";
+    var usuarios = Model != null ? Model.ToList() : new List<STP.DataAccess.STP_USUARIO>();
+}
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">Catalogo de Usuarios</h1>
+            <p class="text-muted mb-0">Total de registros: @usuarios.Count</p>
+        </div>
+    </div>
+
+    @if (!usuarios.Any())
+    {
+        <div class="alert alert-warning" role="alert">
+            No hay registros disponibles en este momento.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Último inicio de sesión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in usuarios)
+                    {
+                        <tr>
+                            <td>@u.USUARIO_ID</td>
+                            <td>@u.NOMBRE @u.PRIMER_APELLIDO @u.SEGUNDO_APELLIDO</td>
+                            <td>@u.CORREO</td>
+                            <td>@(u.STP_ROL != null ? u.STP_ROL.NOMBRE : "-")</td>
+                            <td>
+                                @if (u.STP_ESTADO != null)
+                                {
+                                    <span class="badge text-bg-secondary">@u.STP_ESTADO.NOMBRE_ESTADO</span>
+                                }
+                            </td>
+                            <td>@(u.ULTIMO_INICIO_SESION.HasValue ? u.ULTIMO_INICIO_SESION.Value.ToString("dd/MM/yyyy") : "Nunca")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</main>

@@ -1,0 +1,55 @@
+﻿@{
+    // Se detecta la pagina actual para resaltar el enlace activo del menu
+    var ctrl = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+    var act = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+    Func<string, bool> esCtrl = n => string.Equals(ctrl, n, StringComparison.OrdinalIgnoreCase);
+    bool adminTicket = esCtrl("Ticket") && (string.Equals(act, "Administrar", StringComparison.OrdinalIgnoreCase)
+                                          || string.Equals(act, "Crear", StringComparison.OrdinalIgnoreCase));
+    Func<bool, string> nav = activo => activo ? "nav-link active" : "nav-link";
+
+    // Version del archivo CSS (cambia cada vez que se guarda) para que el navegador nunca use una copia vieja en cache
+    Func<string, string> ver = ruta => System.IO.File.GetLastWriteTimeUtc(Server.MapPath(ruta)).Ticks.ToString();
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>@ViewBag.Title - Sistema de Tiquetes</title>
+    <link href="~/Content/bootstrap.css?v=@ver("~/Content/bootstrap.css")" rel="stylesheet" />
+    <link href="~/Content/Site.css?v=@ver("~/Content/Site.css")" rel="stylesheet" />
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Sistema de Tiquetes", "Index", "Ticket", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" title="Mostrar menú" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Mostrar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="navbarSupportedContent" class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">@Html.ActionLink("Eventos", "Index", "Ticket", new { area = "" }, new { @class = nav(esCtrl("Ticket") && !adminTicket) })</li>
+                    <li class="nav-item">@Html.ActionLink("Administrar tiquetes", "Administrar", "Ticket", new { area = "" }, new { @class = nav(adminTicket) })</li>
+                    <li class="nav-item">@Html.ActionLink("Usuarios", "Index", "User", new { area = "" }, new { @class = nav(esCtrl("User")) })</li>
+                    <li class="nav-item">@Html.ActionLink("Estados", "Index", "Status", new { area = "" }, new { @class = nav(esCtrl("Status")) })</li>
+                    <li class="nav-item">@Html.ActionLink("Roles", "Index", "Rol", new { area = "" }, new { @class = nav(esCtrl("Rol")) })</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Sistema de Tiquetes</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
